@@ -1,0 +1,25 @@
+[package]
+name = "metronomo-ui"
+description = "Interface egui do metrônomo (tema, widgets, telas)"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+domain.workspace = true
+application.workspace = true
+eframe.workspace = true
+egui.workspace = true
+chrono.workspace = true
+log.workspace = true
+
+[dev-dependencies]
+application = { workspace = true, features = ["testing"] }
+# Só nos testes: as mesmas fontes do Windows que o app carrega (`SystemFonts`), para as
+# medidas de altura e largura serem as do app real (U5-1).
+infrastructure.workspace = true
+
+[lints]
+workspace = true

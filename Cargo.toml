@@ -1,0 +1,75 @@
+[workspace]
+resolver = "3"
+members = [
+    "crates/domain",
+    "crates/engine",
+    "crates/application",
+    "crates/infrastructure",
+    "crates/ui",
+    "crates/app",
+]
+default-members = ["crates/app"]
+
+[workspace.package]
+version = "1.0.0"
+edition = "2024"
+rust-version = "1.99"
+license = "MIT"
+publish = false
+
+[workspace.dependencies]
+domain = { package = "metronomo-domain", path = "crates/domain" }
+engine = { package = "metronomo-engine", path = "crates/engine" }
+application = { package = "metronomo-application", path = "crates/application" }
+infrastructure = { package = "metronomo-infrastructure", path = "crates/infrastructure" }
+ui = { package = "metronomo-ui", path = "crates/ui" }
+
+eframe = { version = "0.37", default-features = false, features = ["default_fonts", "glow", "wgpu", "accesskit", "clipboard"] }
+egui = "0.37"
+cpal = { version = "0.18", features = ["realtime"] }
+rtrb = "0.4"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+directories = "6"
+rfd = "0.18"
+chrono = { version = "0.4", default-features = false, features = ["clock", "serde", "std"] }
+log = "0.4"
+windows = { version = "0.62", features = [
+    "Foundation",
+    "Foundation_Collections",
+    "Media_Core",
+    "Media_SpeechSynthesis",
+    "Storage_Streams",
+    "Win32_Foundation",
+    "Win32_Security",
+    "Win32_System_Threading",
+    "Win32_System_SystemInformation",
+    "Win32_System_Com",
+    "Win32_System_Memory",
+    "Win32_System_WinRT",
+    "Win32_UI_WindowsAndMessaging",
+] }
+
+[workspace.lints.rust]
+unsafe_code = "deny"
+
+[workspace.lints.clippy]
+all = { level = "warn", priority = -1 }
+# Todo `unsafe` precisa de um comentário `// SAFETY:` (§3).
+undocumented_unsafe_blocks = "warn"
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+codegen-units = 1
+# Só tabelas de linha, num .pdb separado (o .exe fica enxuto e o crash.log tem símbolos).
+debug = "line-tables-only"
+strip = "none"
+panic = "unwind"
+
+[profile.dev.package."*"]
+opt-level = 2
+
+# O motor roda no callback de áudio: otimizado também em depuração (sem estalos ao testar).
+[profile.dev.package.metronomo-engine]
+opt-level = 2

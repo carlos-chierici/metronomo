@@ -1,0 +1,28 @@
+[package]
+name = "metronomo-infrastructure"
+description = "Adaptadores do metrônomo: cpal/WASAPI, arquivos JSON, WinRT, diálogos"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+domain.workspace = true
+engine.workspace = true
+application.workspace = true
+cpal.workspace = true
+rtrb.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+directories.workspace = true
+rfd.workspace = true
+chrono.workspace = true
+log.workspace = true
+
+[target.'cfg(windows)'.dependencies]
+# `Win32_Graphics_Gdi`: `RedrawWindow` (a 2ª instância repinta a janela da 1ª, V13-2).
+windows = { workspace = true, features = ["Win32_Graphics_Gdi"] }
+
+[lints]
+workspace = true
